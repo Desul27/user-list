@@ -1,0 +1,217 @@
+:root {
+  /* LIGHT MODE */
+  --bg: #f4f6f8;
+  --card-bg: #ffffff;
+  --card-bg-soft: #f9fafb;
+  --text: #111827;
+  --subtext: #6b7280;
+  --border: #e5e7eb;
+}
+.dark {
+  /* DARK MODE */
+  --bg: #020617;
+  --card-bg: #0f172a;
+  --card-bg-soft: #1e293b;
+  --text: #e2e8f0;
+  --subtext: #94a3b8;
+  --border: #1e293b;
+}
+
+/* === Base === */
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  background: var(--bg);
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+/* === Layout === */
+.container {
+  display: flex;
+  flex-direction: column;
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 24px 16px;
+  gap: 16px; /* 🔥 ganti margin manual */
+  transition: all 0.3s ease;
+}
+/* === Header === */
+.header {
+  margin-top: 24px;
+  padding-bottom: 8px;
+ border-bottom: 1px solid var(--border);
+}
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--text);
+}
+.search-input {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: var(--card-bg); /* 🔥 bukan var(--input-bg) */
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+.search-input:focus {
+border-color: #6366f1;
+box-shadow: 0 0 0 2px rgba(99,102,241,0.3);
+}
+.empty-text {
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+.user-list{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* 🔥 spacing antar card */
+}
+/* === Card === */
+.user-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  
+}
+.user-card h3{
+  margin: 0;
+  font-size: 18px;
+}
+.user-card p{
+margin: 4px 0;
+color: #555;
+font-size: 14px;
+}
+.user-card:hover {
+  /* transform: translateY(-4px); */
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  transform: translateY(-4px) scale(1.01);
+}
+.dark .user-card {
+  background: linear-gradient(
+    145deg,
+    var(--card-bg),
+    var(--card-bg-soft)
+  );
+  box-shadow: 
+    0 10px 25px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.03);
+}
+/* === Top Section === */
+.user-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* === Avatar === */
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: #fff;
+  font-weight: bold;
+  font-size: 16px;
+}
+/* === Info === */
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.user-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+.user-email {
+  margin: 0;
+  font-size: 13px;
+  color: var(--subtext);
+}
+/* === Company === */
+.user-company {
+  font-size: 13px;
+  color: var(--subtext);
+}
+/* === Skeleton Base === */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+}
+/* === Animasi shimmer === */
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.6),
+    transparent
+  );
+  animation: shimmer 1.2s infinite;
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+/* === Box abu-abu === */
+.skeleton-box {
+  background: #e5e7eb;
+  border-radius: 50%;
+}
+/* === Text skeleton === */
+.skeleton-text {
+  height: 10px;
+  border-radius: 6px;
+  background: #e5e7eb;
+}
+.skeleton-text.short {
+  width: 40%;
+}
+.skeleton-text.medium {
+  width: 60%;
+}
+.skeleton-text.long {
+  width: 80%;
+}
+/* ===Mark Highlight === */
+mark{
+ background: linear-gradient(120deg, #ffe58f, #ffd54f);
+padding: 0 4px;
+border-radius: 4px;
+font-weight: 500;
+}
