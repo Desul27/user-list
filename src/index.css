@@ -1,3 +1,7 @@
+html {
+  background: #020617;
+}
+
 /* === Base === */
 body {
   background: var(--bg);

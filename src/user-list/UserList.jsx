@@ -8,23 +8,24 @@ export default function UserList(){
   const[error, setError] = useState(null)
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 300);
-  const [darkMode, setDarkMode] = useState(false);
-
+  
+  const [darkMode, setDarkMode] = useState(() => {
+  return localStorage.getItem("theme") === "dark";
+});// INIT state function simpan state di localStorage
 
   useEffect(() => {
   const saved = localStorage.getItem("theme");
   if (saved === "dark") setDarkMode(true);
 }, []);
 
-useEffect(() => {
-  localStorage.setItem("theme", darkMode ? "dark" : "light");
-}, [darkMode]);
 
 useEffect(() => {
   if (darkMode) {
-    document.body.classList.add("dark");
+    document.documentElement.classList.add("dark");
+    localStorage.setItem("theme", "dark");
   } else {
-    document.body.classList.remove("dark");
+    document.documentElement.classList.remove("dark");
+    localStorage.setItem("theme", "light");
   }
 }, [darkMode]);
 
