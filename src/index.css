@@ -1,0 +1,43 @@
+/* === Base === */
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+:root {
+  /* LIGHT MODE */
+  --bg: #f4f6f8;
+  --card-bg: #ffffff;
+  --card-bg-soft: #f9fafb;
+  --text: #111827;
+  --subtext: #6b7280;
+  --border: #e5e7eb;
+}
+.dark {
+  /* DARK MODE */
+  --bg: #020617;
+  --card-bg: #0f172a;
+  --card-bg-soft: #1e293b;
+  --text: #e2e8f0;
+  --subtext: #94a3b8;
+  --border: #1e293b;
+}
+#root {
+  background: var(--bg);
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.dark .user-card {
+  background: linear-gradient(
+    145deg,
+    var(--card-bg),
+    var(--card-bg-soft)
+  );
+  box-shadow: 
+    0 10px 25px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.03);
+}
+
+.dark .skeletonText {
+  background: #1e293b;
+}

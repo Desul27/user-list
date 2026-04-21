@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import "./UserList.css";
+import styles from "./UserList.module.css";
 import { useDebounce } from "./useDebounce";
 
 export default function UserList(){
@@ -32,7 +32,9 @@ useEffect(() => {
   user.name?.toLowerCase().includes(debouncedSearch.toLowerCase())
 );
 
-  useEffect(() => {
+const messageClass = `${styles.message} ${styles[status] || ""}`
+ 
+useEffect(() => {
     const fetchUsers = async () => {
       try {
         const res = await fetch("https://jsonplaceholder.typicode.com/users");
@@ -71,8 +73,8 @@ useEffect(() => {
         );
 }
 return (
-<div className="container">
-    <div className="header">
+<div className={styles.container}>
+    <div className={styles.header}>
       <h1>Users List</h1>
     </div>
 <button onClick={() => setDarkMode(!darkMode)}>
@@ -83,12 +85,12 @@ return (
       placeholder="Search user..."
       value={search}
       onChange={(e) => setSearch(e.target.value)}
-      className="search-input"
+      className={styles["search-input"]}
     />
 
     {/* 🔥 Skeleton */}
     {loading && (
-      <div className="user-list">
+      <div className={styles["user-list"]}>
         {[...Array(5)].map((_, i) => (
           <SkeletonCard key={i} />
         ))}
@@ -99,32 +101,32 @@ return (
     {!loading && error && (
       <p style={{ color: "red" }}>{error}</p>
     )}
-
+{/* <p className={messageClass}></p> */}
     {/* 🔥 Empty */}
     {!loading && !error && filteredUsers.length === 0 && (
-      <p className="empty-text">User tidak ditemukan</p>
+      <p className={styles["empty-text"]}>User tidak ditemukan</p>
     )}
 
     {/* 🔥 Data */}
     {!loading && !error && filteredUsers.length > 0 && (
-      <ul className="user-list">
+      <ul className={styles["user-list"]}>
         {filteredUsers.map((user) => (
-          <li key={user.id} className="user-card">
-            <div className="user-top">
-              <div className="avatar">
+          <li key={user.id} className={styles["user-card"]}>
+            <div className={styles["user-top"]}>
+              <div className={styles.avatar}>
                 {user.name.charAt(0)}
               </div>
 
-              <div className="user-info">
-                <h3 className="user-name">
+              <div className={styles["user-info"]}>
+                <h3 className={styles["user-name"]}>
                   {highlightText(user.name, search)}
                   </h3>
-                <p className="user-email">
+                <p className={styles["user-email"]}>
                   {highlightText(user.email, search)}
                 </p>
               </div>
             </div>
-            <p className="user-company">
+            <p className={styles["user-company"]}>
               {user.company.name}
             </p>
           </li>
@@ -137,17 +139,17 @@ return (
 
 function SkeletonCard() {
   return (
-    <div className="user-card skeleton">
-      <div className="user-top">
-        <div className="avatar skeleton-box"></div>
+    <div className={`${styles["user-card"]} ${styles.skeleton}`}>
+      <div className={styles["user-top"]}>
+        <div className={`${styles.avatar} ${styles["skeleton-box"]}`}></div>
 
-        <div className="user-info">
-          <div className="skeleton-text short"></div>
-          <div className="skeleton-text long"></div>
+        <div className={styles["user-info"]}>
+          <div className={`${styles["skeleton-text"]} ${styles.short}`}></div>
+          <div className={`${styles["skeleton-text"]} ${styles.long}`}></div>
         </div>
       </div>
 
-      <div className="skeleton-text medium"></div>
+      <div className={`${styles["skeleton-text"]} ${styles.medium}`}></div>
     </div>
   );
 }
